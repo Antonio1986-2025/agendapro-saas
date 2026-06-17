@@ -1,0 +1,8 @@
+.git
+.gitignore
+*.md
+.DS_Store
+Thumbs.db
+node_modules
+*.log
+netlify.toml

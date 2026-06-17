@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgendaPro - Sistema de Agendamentos</title>
+  <link rel="stylesheet" href="design-system.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    /* LAYOUT PRINCIPAL */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: var(--space-lg);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    /* HEADER */
+    .header {
+      text-align: center;
+      padding: var(--space-2xl) 0;
+      background: linear-gradient(135deg, var(--primary), var(--primary-hover));
+      color: var(--text-inverse);
+      border-radius: var(--radius-lg);
+      margin-bottom: var(--space-2xl);
+    }
+    
+    .logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-md);
+      font-size: var(--text-3xl);
+      font-weight: var(--font-bold);
+      margin-bottom: var(--space-md);
+    }
+    
+    .tagline {
+      font-size: var(--text-xl);
+      opacity: 0.9;
+      margin-bottom: var(--space-lg);
+    }
+    
+    .version {
+      font-size: var(--text-sm);
+      opacity: 0.7;
+      background: rgba(255, 255, 255, 0.1);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--radius-full);
+      display: inline-block;
+    }
+    
+    /* NAVEGAÇÃO PRINCIPAL */
+    .main-nav {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: var(--space-lg);
+      margin-bottom: var(--space-2xl);
+    }
+    
+    .nav-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: var(--space-xl);
+      text-align: center;
+      text-decoration: none;
+      color: var(--text-primary);
+      transition: all var(--transition-normal);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .nav-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-xl);
+      border-color: var(--primary);
+    }
+    
+    .nav-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary), var(--primary-hover));
+      transform: scaleX(0);
+      transition: transform var(--transition-normal);
+    }
+    
+    .nav-card:hover::before {
+      transform: scaleX(1);
+    }
+    
+    .nav-icon {
+      width: 80px;
+      height: 80px;
+      background: var(--primary-light);
+      color: var(--primary);
+      border-radius: var(--radius-full);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--text-3xl);
+      margin: 0 auto var(--space-lg);
+      transition: all var(--transition-normal);
+    }
+    
+    .nav-card:hover .nav-icon {
+      background: var(--primary);
+      color: var(--text-inverse);
+      transform: scale(1.1);
+    }
+    
+    .nav-title {
+      font-size: var(--text-xl);
+      font-weight: var(--font-bold);
+      margin-bottom: var(--space-sm);
+    }
+    
+    .nav-description {
+      color: var(--text-secondary);
+      font-size: var(--text-base);
+      line-height: var(--leading-relaxed);
+    }
+    
+    /* ESTATÍSTICAS */
+    .stats-section {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: var(--space-xl);
+      margin-bottom: var(--space-2xl);
+    }
+    
+    .stats-title {
+      text-align: center;
+      font-size: var(--text-2xl);
+      font-weight: var(--font-bold);
+      color: var(--text-primary);
+      margin-bottom: var(--space-lg);
+    }
+    
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: var(--space-lg);
+    }
+    
+    .stat-item {
+      text-align: center;
+      padding: var(--space-lg);
+      border-radius: var(--radius-md);
+      background: var(--bg-secondary);
+    }
+    
+    .stat-number {
+      font-size: var(--text-3xl);
+      font-weight: var(--font-bold);
+      color: var(--primary);
+      display: block;
+      margin-bottom: var(--space-sm);
+    }
+    
+    .stat-label {
+      color: var(--text-secondary);
+      font-size: var(--text-base);
+    }
+    
+    /* FOOTER */
+    .footer {
+      text-align: center;
+      padding: var(--space-xl) 0;
+      border-top: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      margin-top: auto;
+    }
+    
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: var(--space-lg);
+      margin-bottom: var(--space-md);
+      flex-wrap: wrap;
+    }
+    
+    .footer-link {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: var(--text-sm);
+      transition: color var(--transition-fast);
+    }
+    
+    .footer-link:hover {
+      color: var(--primary);
+    }
+    
+    /* THEME TOGGLE */
+    .theme-toggle {
+      position: fixed;
+      top: var(--space-lg);
+      right: var(--space-lg);
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      padding: var(--space-sm);
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      color: var(--text-secondary);
+      transition: all var(--transition-fast);
+      z-index: var(--z-fixed);
+      box-shadow: var(--shadow-md);
+    }
+    
+    .theme-toggle:hover {
+      background: var(--primary);
+      color: var(--text-inverse);
+      transform: scale(1.1);
+    }
+    
+    /* RESPONSIVO */
+    @media (max-width: 768px) {
+      .container {
+        padding: var(--space-md);
+      }
+      
+      .header {
+        padding: var(--space-xl) var(--space-md);
+      }
+      
+      .logo {
+        font-size: var(--text-2xl);
+      }
+      
+      .tagline {
+        font-size: var(--text-lg);
+      }
+      
+      .main-nav {
+        grid-template-columns: 1fr;
+      }
+      
+      .theme-toggle {
+        top: var(--space-md);
+        right: var(--space-md);
+      }
+    }
+    
+    /* ANIMAÇÕES */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .fade-in-up {
+      animation: fadeInUp 0.6s ease-out;
+    }
+    
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.2s; }
+    .delay-3 { animation-delay: 0.3s; }
+    .delay-4 { animation-delay: 0.4s; }
+    .delay-5 { animation-delay: 0.5s; }
+  </style>
+</head>
+<body>
+  <!-- TOGGLE TEMA -->
+  <button class="theme-toggle" onclick="toggleTheme()">
+    <i class="fas fa-moon" id="theme-icon"></i>
+  </button>
+
+  <div class="container">
+    <!-- HEADER -->
+    <header class="header fade-in-up">
+      <div class="logo">
+        <i class="fas fa-calendar-check"></i>
+        <span>AgendaPro</span>
+      </div>
+      <div class="tagline">Sistema Profissional de Agendamentos via WhatsApp</div>
+      <div class="version">v2.0 SaaS Multi-tenant</div>
+    </header>
+
+    <!-- NAVEGAÇÃO PRINCIPAL -->
+    <nav class="main-nav">
+      <a href="dashboard-mobile.html" class="nav-card fade-in-up delay-1">
+        <div class="nav-icon">
+          <i class="fas fa-tachometer-alt"></i>
+        </div>
+        <h2 class="nav-title">Dashboard</h2>
+        <p class="nav-description">
+          Visão geral dos agendamentos, métricas e status da barbearia
+        </p>
+      </a>
+
+      <a href="agenda-mobile.html" class="nav-card fade-in-up delay-2">
+        <div class="nav-icon">
+          <i class="fas fa-calendar-alt"></i>
+        </div>
+        <h2 class="nav-title">Agenda</h2>
+        <p class="nav-description">
+          Gerenciar horários, visualizar timeline e controlar disponibilidade
+        </p>
+      </a>
+
+      <a href="clientes-mobile.html" class="nav-card fade-in-up delay-3">
+        <div class="nav-icon">
+          <i class="fas fa-users"></i>
+        </div>
+        <h2 class="nav-title">Clientes</h2>
+        <p class="nav-description">
+          Base de clientes, histórico de atendimentos e preferências
+        </p>
+      </a>
+
+      <a href="servicos-mobile.html" class="nav-card fade-in-up delay-4">
+        <div class="nav-icon">
+          <i class="fas fa-cut"></i>
+        </div>
+        <h2 class="nav-title">Serviços</h2>
+        <p class="nav-description">
+          Catálogo de serviços, preços e configurações de duração
+        </p>
+      </a>
+
+      <a href="profissionais-mobile.html" class="nav-card fade-in-up delay-5">
+        <div class="nav-icon">
+          <i class="fas fa-user-tie"></i>
+        </div>
+        <h2 class="nav-title">Profissionais</h2>
+        <p class="nav-description">
+          Equipe, especialidades, horários e performance individual
+        </p>
+      </a>
+
+      <a href="relatorios-mobile.html" class="nav-card fade-in-up delay-1">
+        <div class="nav-icon">
+          <i class="fas fa-chart-line"></i>
+        </div>
+        <h2 class="nav-title">Relatórios</h2>
+        <p class="nav-description">
+          Analytics, faturamento e insights para tomada de decisão
+        </p>
+      </a>
+
+      <a href="financeiro-mobile.html" class="nav-card fade-in-up delay-2">
+        <div class="nav-icon">
+          <i class="fas fa-dollar-sign"></i>
+        </div>
+        <h2 class="nav-title">Financeiro</h2>
+        <p class="nav-description">
+          Controle financeiro, comandas e formas de pagamento
+        </p>
+      </a>
+
+      <a href="configuracoes-mobile.html" class="nav-card fade-in-up delay-3">
+        <div class="nav-icon">
+          <i class="fas fa-cog"></i>
+        </div>
+        <h2 class="nav-title">Configurações</h2>
+        <p class="nav-description">
+          Configurações da empresa, WhatsApp e personalização do sistema
+        </p>
+      </a>
+    </nav>
+
+    <!-- ESTATÍSTICAS GERAIS -->
+    <section class="stats-section fade-in-up delay-4">
+      <h2 class="stats-title">Estatísticas do Sistema</h2>
+      <div class="stats-grid">
+        <div class="stat-item">
+          <span class="stat-number">1,247</span>
+          <span class="stat-label">Agendamentos este mês</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">356</span>
+          <span class="stat-label">Clientes ativos</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">4</span>
+          <span class="stat-label">Profissionais</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">R$ 28.450</span>
+          <span class="stat-label">Faturamento mensal</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer fade-in-up delay-5">
+      <div class="footer-links">
+        <a href="#" class="footer-link">Suporte</a>
+        <a href="#" class="footer-link">Documentação</a>
+        <a href="#" class="footer-link">API</a>
+        <a href="#" class="footer-link">Termos de Uso</a>
+        <a href="#" class="footer-link">Privacidade</a>
+      </div>
+      <p>&copy; 2026 AgendaPro. Todos os direitos reservados.</p>
+    </footer>
+  </div>
+
+  <script>
+    // TOGGLE TEMA CLARO/ESCURO
+    function toggleTheme() {
+      const html = document.documentElement;
+      const themeIcon = document.getElementById('theme-icon');
+      
+      if (html.getAttribute('data-theme') === 'dark') {
+        html.removeAttribute('data-theme');
+        themeIcon.className = 'fas fa-moon';
+        localStorage.setItem('theme', 'light');
+      } else {
+        html.setAttribute('data-theme', 'dark');
+        themeIcon.className = 'fas fa-sun';
+        localStorage.setItem('theme', 'dark');
+      }
+    }
+
+    // CARREGA TEMA SALVO
+    document.addEventListener('DOMContentLoaded', function() {
+      const savedTheme = localStorage.getItem('theme');
+      const themeIcon = document.getElementById('theme-icon');
+      
+      if (savedTheme === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        themeIcon.className = 'fas fa-sun';
+      }
+    });
+
+    // ANIMAÇÕES SUAVES AO CARREGAR
+    document.addEventListener('DOMContentLoaded', function() {
+      // Adiciona delays escalonados para as animações
+      const elements = document.querySelectorAll('.fade-in-up');
+      elements.forEach(element => {
+        element.style.opacity = '0';
+        element.style.transform = 'translateY(30px)';
+      });
+      
+      // Trigger das animações
+      setTimeout(() => {
+        elements.forEach(element => {
+          element.style.transition = 'all 0.6s ease-out';
+          element.style.opacity = '1';
+          element.style.transform = 'translateY(0)';
+        });
+      }, 100);
+    });
+
+    // INTERATIVIDADE DOS CARDS
+    document.addEventListener('DOMContentLoaded', function() {
+      const navCards = document.querySelectorAll('.nav-card');
+      
+      navCards.forEach(card => {
+        card.addEventListener('mouseenter', function() {
+          this.style.transform = 'translateY(-8px) scale(1.02)';
+        });
+        
+        card.addEventListener('mouseleave', function() {
+          this.style.transform = 'translateY(-4px) scale(1)';
+        });
+        
+        card.addEventListener('click', function(e) {
+          // Efeito de ripple ao clicar
+          const ripple = document.createElement('div');
+          ripple.style.position = 'absolute';
+          ripple.style.borderRadius = '50%';
+          ripple.style.background = 'rgba(30, 64, 175, 0.3)';
+          ripple.style.width = ripple.style.height = '100px';
+          ripple.style.left = (e.clientX - this.offsetLeft - 50) + 'px';
+          ripple.style.top = (e.clientY - this.offsetTop - 50) + 'px';
+          ripple.style.animation = 'ripple 0.6s linear';
+          ripple.style.pointerEvents = 'none';
+          
+          this.appendChild(ripple);
+          
+          setTimeout(() => {
+            ripple.remove();
+          }, 600);
+        });
+      });
+    });
+
+    // CSS para animação de ripple
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes ripple {
+        0% {
+          transform: scale(0);
+          opacity: 1;
+        }
+        100% {
+          transform: scale(4);
+          opacity: 0;
+        }
+      }
+    `;
+    document.head.appendChild(style);
+  </script>
+</body>
+</html>
